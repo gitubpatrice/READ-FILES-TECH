@@ -17,7 +17,7 @@ androidxActivity        = "1.13.0"
 androidxLifecycle       = "2.11.0"
 # Phase 3, the screens: the versions of App Manager Tech and Notes Tech (they need AGP 9.1+ and compileSdk 37).
 androidxNavigation      = "2.10.2"
-composeBom              = "2026.09.00"
+composeBom              = "2026.12.00"
 # Phase 4, the image viewer: the EXIF orientation below API 28, where ImageDecoder does not apply it.
 # Not the framework's android.media.ExifInterface: lint flags its known security bugs on old Android
 # versions, and Android 8 is exactly where this one runs, on any file opened. Apache-2.0 (its POM).
