@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive launcher icon (API 26+): a white folder with an eye, on the Files Tech checkerboard (the Files Tech
+  icon set, 2026-12-19).
+
+  background = the checkerboard, a vector (`drawable/ic_launcher_background`).
+  foreground = the white drawing, already drawn at 62 % of the 108 dp canvas, inside the 66 dp safe circle
+               (farthest pixel 30 dp from the centre): no inset around it. The former 16 % inset belonged to
+               the old full-bleed "RF TECH" artwork and would shrink this one. The eye is filled with the
+               checkerboard's blue: a hole would be cut in two colours where the four squares meet.
+  monochrome = themed icon (Android 13+): only its alpha is read, so it takes the drawing with its hole.
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@color/ic_launcher_background"/>
-  <foreground>
-      <inset
-          android:drawable="@drawable/ic_launcher_foreground"
-          android:inset="16%" />
-  </foreground>
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

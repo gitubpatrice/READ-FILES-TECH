@@ -7,7 +7,8 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * The checkerboard of the Files Tech logo, on the icon of every app of the portfolio, this one's included: two
- * tones only, read on the artwork (Notes Tech's SemanticColors) and on this app's launcher icon.
+ * tones only, read on the artwork (Notes Tech's SemanticColors) and on this app's launcher icon until 3.0.2. The icon
+ * set of 2026-12-19 draws its checkerboard in #155ACA and #DC2626 (drawable/ic_launcher_background); these tones stay.
  */
 object Damier {
     /**
