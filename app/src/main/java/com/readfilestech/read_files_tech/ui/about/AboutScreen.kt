@@ -65,7 +65,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -218,15 +217,18 @@ fun AboutScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, viewModel: Abo
     }
 }
 
-/** The logo the app ships (its launcher artwork, not the launcher's rendering of it), the name, "v3.0.0", the update check. */
+/** The app's icon, the name, "v3.0.0", the update check. */
 @Composable
 private fun Header(viewModel: AboutViewModel) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The app's icon, whole: the picture the splash shows (`drawable-nodpi/splash_logo`, 512 px). Not the launcher
+        // foreground, a white drawing made for the checkerboard background, which would vanish here. No clip, the
+        // picture carries its own rounded corners.
         Image(
-            painter = painterResource(R.drawable.ic_launcher_foreground),
+            painter = painterResource(R.drawable.splash_logo),
             contentDescription = null,
-            modifier = Modifier.size(80.dp).clip(RoundedCornerShape(20.dp)),
+            modifier = Modifier.size(80.dp),
         )
         Text(
             stringResource(R.string.app_name),

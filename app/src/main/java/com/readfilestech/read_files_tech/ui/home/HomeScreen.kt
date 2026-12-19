@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -46,7 +45,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -207,7 +205,7 @@ private fun HomeNavigationBar(tab: HomeTab, onTab: (HomeTab) -> Unit) {
 }
 
 /**
- * The home's bar, as the other apps': the checkerboard and the name, the search of the recent files, and ⋮ for the
+ * The home's bar, as the other apps': the app's icon and the name, the search of the recent files, and ⋮ for the
  * settings and About. The theme, which the 2.15.x chose from here, is in the settings' "Appearance".
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -216,12 +214,15 @@ private fun HomeTopBar(canSearch: Boolean, onSearch: () -> Unit, onNavigate: (St
     TopAppBar(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                // The signature of Files Tech, on the home only (Notes Tech): decorative — the name beside it says
-                // it, and TalkBack would read "Read Files Tech" twice. 22 dp, judged on a device for Notes Tech.
+                // The app's icon (the checkered Files Tech mark until 3.0.2), on the home only, as in SMS Tech, Notes
+                // Tech and App Manager Tech: decorative — the name beside it says it, and TalkBack would read "Read
+                // Files Tech" twice. 28 dp, which the folder and its eye need; a 168 px picture (28 dp x 6) in
+                // `nodpi`, not the 512 px splash logo: Compose shrinks without mipmaps, and a large picture comes out
+                // jagged. No clip, the picture carries its own rounded corners.
                 Image(
-                    painter = painterResource(R.drawable.logo_damier),
+                    painter = painterResource(R.drawable.ic_app_logo),
                     contentDescription = null,
-                    modifier = Modifier.size(22.dp).clip(RoundedCornerShape(8.dp)),
+                    modifier = Modifier.size(28.dp),
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(

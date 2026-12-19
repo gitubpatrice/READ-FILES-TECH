@@ -5,7 +5,7 @@
         (the platform's from Android 12, the same look below it), as Agenda Tech and App Manager Tech: the logo
         on white. MainActivity's installSplashScreen() then switches to postSplashScreenTheme, the app's window.
 
-        The icon is @drawable/splash_icon, the launcher artwork inset into the circle the splash draws its icon
+        The icon is @drawable/splash_icon, the app's whole icon inset into the circle the splash draws its icon
         in; that file says why and how much.
     -->
     <style name="Theme.ReadFilesTech" parent="Theme.SplashScreen">
