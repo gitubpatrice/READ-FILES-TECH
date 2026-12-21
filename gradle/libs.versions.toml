@@ -57,7 +57,7 @@ commonmark              = "0.32.0"
 # runs for ever and nothing stops it — it copies its input to native memory, so no CharSequence of ours is
 # read while it works. BSD-3-Clause (the "Go License" its POM names; LICENSE read on github.com/google/re2j),
 # no dependency, no permission. 1.8 published 2025-01-09.
-re2j                    = "1.8"
+re2j                    = "1.9"
 
 # --- OCR (phase 5, docs D-032): Tesseract 5.5.1, free, on the phone, offline — ML Kit, which reported each
 # use through Google Play services, left the app. Tesseract4Android 4.9.0 (2025-06-11, the latest): its JNI
